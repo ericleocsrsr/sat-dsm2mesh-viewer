@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <title>SAT_DSM2Mesh — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
@@ -10,49 +13,66 @@
   #glCanvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
   #glCanvas:active { cursor: grabbing; }
 
-  /* Ultra-compact floating toggle button */
+  /* Compact top-left menu toggle */
   #hudToggle {
     position: fixed; top: 10px; left: 10px; z-index: 30;
-    background: rgba(16, 21, 30, 0.78); backdrop-filter: blur(8px);
+    background: rgba(16, 21, 30, 0.80); backdrop-filter: blur(8px);
     color: #e5ebf3; border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+    border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 600;
     cursor: pointer; display: flex; align-items: center; gap: 5px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.35);
   }
-  #hudToggle:hover { background: rgba(30, 41, 59, 0.9); }
+  #hudToggle:hover { background: rgba(30, 41, 59, 0.92); }
 
-  /* Collapsible compact drawer */
+  /* Collapsible control drawer */
   #hudDrawer {
     position: fixed; top: 44px; left: 10px; z-index: 25;
-    width: min(310px, calc(100vw - 20px));
-    background: rgba(16, 21, 30, 0.88); backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.15); border-radius: 10px;
-    padding: 9px 10px; display: flex; flex-direction: column; gap: 8px;
-    font-size: 11.5px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    width: min(300px, calc(100vw - 20px));
+    background: rgba(16, 21, 30, 0.90); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 11px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 9px;
+    font-size: 11.5px; box-shadow: 0 8px 24px rgba(0,0,0,0.48);
     transition: opacity 0.16s ease, transform 0.16s ease;
   }
   #hudDrawer.hidden { opacity: 0; pointer-events: none; transform: translateY(-6px); }
 
-  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-  .lbl { color: #93c5fd; font-weight: 600; font-size: 11px; min-width: 30px; }
+  .sec-title { color: #93c5fd; font-weight: 600; font-size: 11px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; }
+  .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; }
+
+  /* Clean stacked slider rows with aligned label, full-width track, and numeric value */
+  .slider-group { display: flex; flex-direction: column; gap: 7px; padding: 2px 0; }
+  .slider-row {
+    display: grid; grid-template-columns: 34px 1fr 40px;
+    align-items: center; gap: 8px; width: 100%;
+  }
+  .slider-val {
+    text-align: right; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 11px; color: #cbd5e1;
+  }
+  input[type=range] { width: 100%; height: 5px; accent-color: #3b82f6; cursor: pointer; }
+
   .btn {
     background: rgba(255,255,255,0.08); color: #e5ebf3; border: 1px solid rgba(255,255,255,0.13);
-    border-radius: 5px; padding: 3px 7px; font-size: 11px; cursor: pointer;
+    border-radius: 6px; padding: 5px 6px; font-size: 11px; cursor: pointer; text-align: center;
   }
   .btn:hover { background: rgba(255,255,255,0.18); }
   .btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; font-weight: 600; }
-  input[type=range] { flex: 1; height: 4px; accent-color: #3b82f6; cursor: pointer; }
 
-  /* Subtle collapsible bottom status pill */
+  /* Collapsible bottom telemetry bar (Coord + Altitude + Azimuth/Pitch) */
   #bottomPill {
     position: fixed; bottom: 8px; left: 10px; z-index: 20;
-    background: rgba(16, 21, 30, 0.68); backdrop-filter: blur(6px);
-    border: 1px solid rgba(255,255,255,0.12); border-radius: 999px;
-    padding: 3px 9px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    font-size: 10.5px; color: #cbd5e1; cursor: pointer; max-width: calc(100vw - 20px);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: rgba(16, 21, 30, 0.74); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 8px;
+    padding: 4px 9px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 10.5px; line-height: 1.45; color: #dce4ee; cursor: pointer;
+    max-width: calc(100vw - 20px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.3);
   }
-  #bottomPill.collapsed { padding: 3px 8px; color: #94a3b8; }
+  #bottomPill.collapsed {
+    border-radius: 999px; padding: 3px 9px; color: #94a3b8; white-space: nowrap;
+  }
 
   #loader {
     position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 50;
@@ -62,7 +82,8 @@
   }
   .bar-bg { width: 100%; height: 5px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
   .bar-fg { height: 100%; width: 5%; background: #10b981; transition: width 0.2s; }
-  .help-txt { color: #94a3b8; font-size: 10.5px; line-height: 1.4; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 6px; }
+  .divider { border-top: 1px solid rgba(255,255,255,0.10); padding-top: 7px; }
+  .help-txt { color: #94a3b8; font-size: 10.5px; line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -75,40 +96,54 @@
 <button id="hudToggle" title="展開或收合控制選單 (快捷鍵 H)">☰ 選單</button>
 
 <div id="hudDrawer" class="hidden">
-  <div class="row">
-    <span class="lbl">模式</span>
-    <button class="btn active" data-mode="0">貼圖</button>
-    <button class="btn" data-mode="1">貼圖+網格</button>
-    <button class="btn" data-mode="2">白模</button>
+  <div>
+    <div class="sec-title" style="margin-bottom:5px;">顯示模式</div>
+    <div class="mode-grid">
+      <button class="btn active" data-mode="0">真實貼圖</button>
+      <button class="btn" data-mode="1">貼圖+網格</button>
+      <button class="btn" data-mode="2">白模幾何</button>
+    </div>
   </div>
-  <div class="row">
-    <span class="lbl">亮度</span>
-    <input id="expSlider" type="range" min="70" max="150" value="100" />
-    <span class="lbl" style="margin-left:4px;">銳化</span>
-    <input id="sharpSlider" type="range" min="0" max="100" value="25" />
+
+  <div class="slider-group divider">
+    <div class="slider-row">
+      <span class="sec-title">亮度</span>
+      <input id="expSlider" type="range" min="70" max="150" value="100" />
+      <span id="expVal" class="slider-val">100%</span>
+    </div>
+    <div class="slider-row">
+      <span class="sec-title">銳化</span>
+      <input id="sharpSlider" type="range" min="0" max="100" value="25" />
+      <span id="sharpVal" class="slider-val">25%</span>
+    </div>
   </div>
-  <div class="row">
-    <span class="lbl">視角</span>
-    <button class="btn" data-preset="sw">西南全景</button>
-    <button class="btn" data-preset="south">雙塔南面</button>
-    <button class="btn" data-preset="west">西向大樓</button>
-    <button class="btn" data-preset="trees">路樹街角</button>
-    <button class="btn" data-preset="campus">校園停車</button>
-    <button class="btn" data-preset="se">東南群樓</button>
-    <button class="btn" data-preset="top">俯視</button>
+
+  <div class="divider">
+    <div class="sec-title" style="margin-bottom:5px;">快速視角</div>
+    <div class="preset-grid">
+      <button class="btn" data-preset="sw">西南全景</button>
+      <button class="btn" data-preset="south">雙塔南面</button>
+      <button class="btn" data-preset="west">西向大樓</button>
+      <button class="btn" data-preset="trees">路樹街角</button>
+      <button class="btn" data-preset="campus">校園停車</button>
+      <button class="btn" data-preset="se">東南群樓</button>
+      <button class="btn" data-preset="top" style="grid-column: span 3;">正射俯視</button>
+    </div>
   </div>
-  <div class="row" style="justify-content:space-between;border-top:1px solid rgba(255,255,255,0.1);padding-top:6px;">
-    <label style="display:flex;align-items:center;gap:4px;color:#cbd5e1;cursor:pointer;">
-      <input id="showCoordChk" type="checkbox" checked style="accent-color:#3b82f6;" /> 顯示座標列
+
+  <div class="row divider" style="justify-content:space-between;">
+    <label style="display:flex;align-items:center;gap:5px;color:#cbd5e1;cursor:pointer;">
+      <input id="showCoordChk" type="checkbox" checked style="accent-color:#3b82f6;" /> 顯示座標與視角資訊
     </label>
-    <button id="closeDrawerBtn" class="btn">收合 ✕</button>
+    <button id="closeDrawerBtn" class="btn" style="padding:3px 9px;">收合 ✕</button>
   </div>
-  <div class="help-txt">
-    單指/左鍵：旋轉 ｜ 雙指/右鍵/Shift：平移縮放 ｜ WASD/QE：漫遊
+
+  <div class="help-txt divider">
+    單指/左鍵：旋轉 ｜ 雙指/右鍵/Shift：平移縮放 ｜ 點擊左下資訊列可收合為小標籤
   </div>
 </div>
 
-<div id="bottomPill" title="點擊切換展開/縮小座標">📍 載入中...</div>
+<div id="bottomPill" title="點擊切換展開／收合資訊列">📍 載入中...</div>
 
 <canvas id="glCanvas"></canvas>
 
@@ -119,9 +154,12 @@
   const closeDrawerBtn = document.getElementById('closeDrawerBtn');
   const bottomPill = document.getElementById('bottomPill');
   const showCoordChk = document.getElementById('showCoordChk');
-  let coordCompact = window.innerWidth < 640;
+  const expSlider = document.getElementById('expSlider');
+  const sharpSlider = document.getElementById('sharpSlider');
+  const expVal = document.getElementById('expVal');
+  const sharpVal = document.getElementById('sharpVal');
+  let coordCompact = false;
 
-  // On desktop (>900px) start expanded? Keep collapsed by default everywhere so screen is 100% clean!
   function toggleDrawer(force) {
     const hide = (typeof force === 'boolean') ? !force : !hudDrawer.classList.contains('hidden');
     hudDrawer.classList.toggle('hidden', hide);
@@ -139,7 +177,6 @@
   });
 
   const canvas = document.getElementById('glCanvas');
-  // Tapping canvas on mobile automatically closes open menu so view is unobstructed
   canvas.addEventListener('pointerdown', () => {
     if (window.innerWidth < 768 && !hudDrawer.classList.contains('hidden')) {
       toggleDrawer(false);
@@ -339,8 +376,18 @@
       requestRender();
     });
   });
-  document.getElementById('expSlider').addEventListener('input', e => { cam.exposure = parseFloat(e.target.value)/100.0; requestRender(); });
-  document.getElementById('sharpSlider').addEventListener('input', e => { cam.sharpness = parseFloat(e.target.value)/100.0; requestRender(); });
+  expSlider.addEventListener('input', e => {
+    const v = parseInt(e.target.value, 10);
+    expVal.textContent = v + '%';
+    cam.exposure = v / 100.0;
+    requestRender();
+  });
+  sharpSlider.addEventListener('input', e => {
+    const v = parseInt(e.target.value, 10);
+    sharpVal.textContent = v + '%';
+    cam.sharpness = v / 100.0;
+    requestRender();
+  });
 
   function perspective(fovY, aspect, near, far) {
     const f = 1.0 / Math.tan(fovY * 0.5), nf = 1.0 / (near - far);
@@ -433,6 +480,7 @@
     keyLoopId = requestAnimationFrame(step);
   }
 
+  const dirs8 = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'];
   let raf = false;
   function requestRender() {
     if (!raf) { raf = true; requestAnimationFrame(() => { raf = false; render(); }); }
@@ -472,12 +520,22 @@
     }
     gl.bindVertexArray(null);
 
-    const E = Math.round(DATA.originEPSG3826[0] + cam.target[0]);
-    const N = Math.round(DATA.originEPSG3826[1] + cam.target[1]);
-    const Z = (DATA.originEPSG3826[2] + cam.target[2]).toFixed(1);
-    bottomPill.textContent = coordCompact
-      ? `📍 ${E}, ${N}`
-      : `📍 EPSG:3826  E=${E} N=${N} H=${Z}m ｜ 視距 ${cam.dist.toFixed(0)}m`;
+    const E = (DATA.originEPSG3826[0] + cam.target[0]).toFixed(1);
+    const N = (DATA.originEPSG3826[1] + cam.target[1]).toFixed(1);
+    const H_tgt = (DATA.originEPSG3826[2] + cam.target[2]).toFixed(1);
+    const H_eye = Math.round(DATA.originEPSG3826[2] + eye[2]);
+    const azDeg = ((cam.yaw * 180.0 / Math.PI) % 360.0 + 360.0) % 360.0;
+    const azStr = Math.round(azDeg).toString().padStart(3, '0');
+    const dirName = dirs8[Math.round(azDeg / 45.0) % 8];
+    const pitchDeg = Math.round(cam.pitch * 180.0 / Math.PI);
+
+    if (coordCompact) {
+      bottomPill.textContent = `📍 展開座標/視角`;
+    } else {
+      bottomPill.innerHTML =
+        `E ${E}  N ${N}  目標高 ${H_tgt}m<br>` +
+        `視點高 ${H_eye}m ｜ 視距 ${Math.round(cam.dist)}m ｜ 方位 ${azStr}°(${dirName}) 俯仰 ${pitchDeg}°`;
+    }
   }
   requestRender();
 })();

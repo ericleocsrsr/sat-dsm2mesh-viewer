@@ -348,15 +348,15 @@
     });
   });
 
-  const cam = { target: [-985, -1245, 182], yaw: 0.00, pitch: -0.46, dist: 230, mode: 0, exposure: 1.0, sharpness: 0.25 };
+  const cam = { target: [-890, -1138, 155], yaw: 0.72, pitch: -0.62, dist: 1480, mode: 0, exposure: 1.0, sharpness: 0.25 };
   const presets = {
-    sw:     { target: [-850, -1050, 160], yaw: 0.78,  pitch: -0.52, dist: 720 },
+    sw:     { target: [-890, -1138, 155], yaw: 0.72,  pitch: -0.62, dist: 1480 },
     south:  { target: [-985, -1245, 182], yaw: 0.00,  pitch: -0.46, dist: 230 },
     west:   { target: [-1180, -1280, 178], yaw: 1.48, pitch: -0.42, dist: 235 },
     trees:  { target: [-889, -943, 154],  yaw: -2.35, pitch: -0.52, dist: 145 },
     campus: { target: [-560, -1080, 148], yaw: 0.74,  pitch: -0.55, dist: 330 },
     se:     { target: [-930, -1140, 170], yaw: -0.78, pitch: -0.52, dist: 420 },
-    top:    { target: [-890, -1135, 155], yaw: 0.00,  pitch: -1.53, dist: 1150 }
+    top:    { target: [-890, -1138, 155], yaw: 0.00,  pitch: -1.53, dist: 1650 }
   };
 
   document.querySelectorAll('[data-mode]').forEach(btn => {
@@ -424,7 +424,7 @@
   });
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
-    cam.dist = Math.max(20, Math.min(2200, cam.dist * Math.exp(e.deltaY * 0.0011)));
+    cam.dist = Math.max(20, Math.min(3500, cam.dist * Math.exp(e.deltaY * 0.0011)));
     requestRender();
   }, { passive: false });
 
@@ -447,7 +447,7 @@
       const s = cam.dist * 0.0016, rx = Math.cos(cam.yaw), ry = -Math.sin(cam.yaw), fx = Math.sin(cam.yaw), fy = Math.cos(cam.yaw);
       cam.target[0] -= ((cx-lx)*rx - (cy-ly)*fx)*s; cam.target[1] -= ((cx-lx)*ry - (cy-ly)*fy)*s;
       lx = cx; ly = cy;
-      if (prevDist > 10 && d > 10) cam.dist = Math.max(20, Math.min(2200, cam.dist * (prevDist / d)));
+      if (prevDist > 10 && d > 10) cam.dist = Math.max(20, Math.min(3500, cam.dist * (prevDist / d)));
       prevDist = d;
     }
     requestRender();
@@ -500,7 +500,9 @@
 
     const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
     const eye = [cam.target[0] - Math.sin(cam.yaw)*cp*cam.dist, cam.target[1] - Math.cos(cam.yaw)*cp*cam.dist, cam.target[2] - sp*cam.dist];
-    const mvp = mulMat4(perspective(36.0*Math.PI/180.0, w/h, Math.max(1.5, cam.dist*0.02), cam.dist*6.0+1800.0), lookAt(eye, cam.target, [0,0,1]));
+    const baseFov = 38.0 * Math.PI / 180.0;
+    const effFovY = (w < h) ? Math.min(1.22, 2.0 * Math.atan(Math.tan(baseFov * 0.5) * (h / w) * 0.78)) : baseFov;
+    const mvp = mulMat4(perspective(effFovY, w/h, Math.max(1.5, cam.dist*0.02), cam.dist*6.0+2500.0), lookAt(eye, cam.target, [0,0,1]));
 
     gl.useProgram(prog);
     gl.uniformMatrix4fv(uMVP, false, mvp);

@@ -2,92 +2,150 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>SAT_DSM2Mesh — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #12161f; color: #eef2f7; font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif; }
   #glCanvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
   #glCanvas:active { cursor: grabbing; }
-  .hud-top {
-    position: fixed; top: 10px; left: 10px; right: 10px; z-index: 10;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-    pointer-events: none;
+
+  /* Ultra-compact floating toggle button */
+  #hudToggle {
+    position: fixed; top: 10px; left: 10px; z-index: 30;
+    background: rgba(16, 21, 30, 0.78); backdrop-filter: blur(8px);
+    color: #e5ebf3; border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
   }
-  .panel {
-    pointer-events: auto; background: rgba(16, 21, 30, 0.86); backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 6px 10px;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  #hudToggle:hover { background: rgba(30, 41, 59, 0.9); }
+
+  /* Collapsible compact drawer */
+  #hudDrawer {
+    position: fixed; top: 44px; left: 10px; z-index: 25;
+    width: min(310px, calc(100vw - 20px));
+    background: rgba(16, 21, 30, 0.88); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 10px;
+    padding: 9px 10px; display: flex; flex-direction: column; gap: 8px;
+    font-size: 11.5px; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    transition: opacity 0.16s ease, transform 0.16s ease;
   }
-  .badge { background: #059669; color: #fff; font-weight: 700; padding: 2px 6px; border-radius: 4px; font-size: 11px; }
+  #hudDrawer.hidden { opacity: 0; pointer-events: none; transform: translateY(-6px); }
+
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .lbl { color: #93c5fd; font-weight: 600; font-size: 11px; min-width: 30px; }
   .btn {
-    background: rgba(255,255,255,0.08); color: #e5ebf3; border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 6px; padding: 4px 8px; font-size: 12px; cursor: pointer; transition: all 0.15s;
+    background: rgba(255,255,255,0.08); color: #e5ebf3; border: 1px solid rgba(255,255,255,0.13);
+    border-radius: 5px; padding: 3px 7px; font-size: 11px; cursor: pointer;
   }
   .btn:hover { background: rgba(255,255,255,0.18); }
   .btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; font-weight: 600; }
-  .sep { width: 1px; height: 18px; background: rgba(255,255,255,0.15); margin: 0 2px; }
-  .hud-bottom {
-    position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 10;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    pointer-events: none;
+  input[type=range] { flex: 1; height: 4px; accent-color: #3b82f6; cursor: pointer; }
+
+  /* Subtle collapsible bottom status pill */
+  #bottomPill {
+    position: fixed; bottom: 8px; left: 10px; z-index: 20;
+    background: rgba(16, 21, 30, 0.68); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 999px;
+    padding: 3px 9px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 10.5px; color: #cbd5e1; cursor: pointer; max-width: calc(100vw - 20px);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 11.5px; color: #cbd5e1; }
+  #bottomPill.collapsed { padding: 3px 8px; color: #94a3b8; }
+
   #loader {
     position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 50;
     background: rgba(16, 21, 30, 0.92); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px;
-    padding: 18px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px;
-    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    padding: 14px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5); width: min(290px, 86vw); text-align: center;
   }
-  .bar-bg { width: 260px; height: 6px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
+  .bar-bg { width: 100%; height: 5px; background: rgba(255,255,255,0.12); border-radius: 99px; overflow: hidden; }
   .bar-fg { height: 100%; width: 5%; background: #10b981; transition: width 0.2s; }
-  input[type=range] { width: 68px; accent-color: #3b82f6; cursor: pointer; }
+  .help-txt { color: #94a3b8; font-size: 10.5px; line-height: 1.4; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 6px; }
 </style>
 </head>
 <body>
 <div id="loader">
-  <div style="font-size:14px;font-weight:600;">正在串流載入原生 8K (8192×8192) 3D 模型...</div>
+  <div style="font-size:13px;font-weight:600;">載入原生 8K 3D 模型中...</div>
   <div class="bar-bg"><div id="loadBar" class="bar-fg"></div></div>
-  <div id="loadMsg" class="mono">連線至 GitHub CDN</div>
+  <div id="loadMsg" style="font-size:11px;color:#cbd5e1;font-family:monospace;">連線至 GitHub CDN</div>
 </div>
 
-<div class="hud-top">
-  <div class="panel">
-    <span class="badge">8K 原生畫質</span>
-    <button class="btn active" data-mode="0">1 真實貼圖</button>
-    <button class="btn" data-mode="1">2 貼圖+網格</button>
-    <button class="btn" data-mode="2">3 白模幾何</button>
-    <div class="sep"></div>
-    <label style="display:flex;align-items:center;gap:4px;color:#cbd5e1;">
-      亮度 <input id="expSlider" type="range" min="70" max="150" value="100" />
-    </label>
-    <label style="display:flex;align-items:center;gap:4px;color:#cbd5e1;">
-      銳化 <input id="sharpSlider" type="range" min="0" max="100" value="25" />
-    </label>
+<button id="hudToggle" title="展開或收合控制選單 (快捷鍵 H)">☰ 選單</button>
+
+<div id="hudDrawer" class="hidden">
+  <div class="row">
+    <span class="lbl">模式</span>
+    <button class="btn active" data-mode="0">貼圖</button>
+    <button class="btn" data-mode="1">貼圖+網格</button>
+    <button class="btn" data-mode="2">白模</button>
   </div>
-  <div class="panel">
-    <strong style="margin-right:2px;color:#93c5fd;">視角</strong>
+  <div class="row">
+    <span class="lbl">亮度</span>
+    <input id="expSlider" type="range" min="70" max="150" value="100" />
+    <span class="lbl" style="margin-left:4px;">銳化</span>
+    <input id="sharpSlider" type="range" min="0" max="100" value="25" />
+  </div>
+  <div class="row">
+    <span class="lbl">視角</span>
     <button class="btn" data-preset="sw">西南全景</button>
-    <button class="btn" data-preset="south">雙塔南立面</button>
-    <button class="btn" data-preset="west">西向大樓群</button>
-    <button class="btn" data-preset="trees">路樹與街角</button>
-    <button class="btn" data-preset="campus">校園停車場</button>
-    <button class="btn" data-preset="se">東南建築群</button>
-    <button class="btn" data-preset="top">正射俯視</button>
+    <button class="btn" data-preset="south">雙塔南面</button>
+    <button class="btn" data-preset="west">西向大樓</button>
+    <button class="btn" data-preset="trees">路樹街角</button>
+    <button class="btn" data-preset="campus">校園停車</button>
+    <button class="btn" data-preset="se">東南群樓</button>
+    <button class="btn" data-preset="top">俯視</button>
+  </div>
+  <div class="row" style="justify-content:space-between;border-top:1px solid rgba(255,255,255,0.1);padding-top:6px;">
+    <label style="display:flex;align-items:center;gap:4px;color:#cbd5e1;cursor:pointer;">
+      <input id="showCoordChk" type="checkbox" checked style="accent-color:#3b82f6;" /> 顯示座標列
+    </label>
+    <button id="closeDrawerBtn" class="btn">收合 ✕</button>
+  </div>
+  <div class="help-txt">
+    單指/左鍵：旋轉 ｜ 雙指/右鍵/Shift：平移縮放 ｜ WASD/QE：漫遊
   </div>
 </div>
 
-<div class="hud-bottom">
-  <div class="panel mono" id="coordBox">TWD97 (EPSG:3826): 載入中...</div>
-  <div class="panel mono" style="color:#94a3b8;">單指/左鍵：旋轉 ｜ 雙指/右鍵：平移縮放 ｜ WASD/QE：漫遊</div>
-</div>
+<div id="bottomPill" title="點擊切換展開/縮小座標">📍 載入中...</div>
 
 <canvas id="glCanvas"></canvas>
 
 <script>
 (async function() {
+  const hudToggle = document.getElementById('hudToggle');
+  const hudDrawer = document.getElementById('hudDrawer');
+  const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+  const bottomPill = document.getElementById('bottomPill');
+  const showCoordChk = document.getElementById('showCoordChk');
+  let coordCompact = window.innerWidth < 640;
+
+  // On desktop (>900px) start expanded? Keep collapsed by default everywhere so screen is 100% clean!
+  function toggleDrawer(force) {
+    const hide = (typeof force === 'boolean') ? !force : !hudDrawer.classList.contains('hidden');
+    hudDrawer.classList.toggle('hidden', hide);
+    hudToggle.textContent = hide ? '☰ 選單' : '✕ 收合';
+  }
+  hudToggle.addEventListener('click', () => toggleDrawer());
+  closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+  showCoordChk.addEventListener('change', () => {
+    bottomPill.style.display = showCoordChk.checked ? 'block' : 'none';
+  });
+  bottomPill.addEventListener('click', () => {
+    coordCompact = !coordCompact;
+    bottomPill.classList.toggle('collapsed', coordCompact);
+    requestRender();
+  });
+
   const canvas = document.getElementById('glCanvas');
+  // Tapping canvas on mobile automatically closes open menu so view is unobstructed
+  canvas.addEventListener('pointerdown', () => {
+    if (window.innerWidth < 768 && !hudDrawer.classList.contains('hidden')) {
+      toggleDrawer(false);
+    }
+  });
+
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, depth: true, powerPreference: 'high-performance' });
   if (!gl) { alert('您的裝置瀏覽器不支援 WebGL2'); return; }
 
@@ -193,17 +251,16 @@
 
   const gpuChunks = [];
   let doneSteps = 0;
-  const totalSteps = DATA.chunks.length * 5; // 1 geom + 4 tex quadrants per tile
+  const totalSteps = DATA.chunks.length * 5;
 
   function bumpProgress() {
     doneSteps++;
     loadBar.style.width = Math.round((doneSteps / totalSteps) * 100) + '%';
-    loadMsg.textContent = `平行載入進度 ${doneSteps}/${totalSteps}（${DATA.totalTriangles.toLocaleString()} 三角面）`;
+    loadMsg.textContent = `載入進度 ${doneSteps}/${totalSteps}`;
     if (doneSteps >= totalSteps) document.getElementById('loader').style.display = 'none';
     requestRender();
   }
 
-  // Stream all tiles in parallel over HTTP/2!
   DATA.chunks.forEach(async (ch) => {
     const texArr = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D_ARRAY, texArr);
@@ -221,7 +278,6 @@
     };
     gpuChunks.push(gc);
 
-    // Fetch binary geometry
     fetch(ch.geomUrl).then(r => r.arrayBuffer()).then(buf => {
       const arr = new Uint16Array(buf);
       const vao = gl.createVertexArray();
@@ -239,7 +295,6 @@
       bumpProgress();
     });
 
-    // Fetch 4x 4096x4096 quadrants in parallel
     let qDone = 0;
     ch.quadUrls.forEach((qUrl, qIdx) => {
       const img = new Image();
@@ -280,6 +335,7 @@
       const p = presets[btn.dataset.preset];
       if (!p) return;
       cam.target = p.target.slice(); cam.yaw = p.yaw; cam.pitch = p.pitch; cam.dist = p.dist;
+      if (window.innerWidth < 768) toggleDrawer(false);
       requestRender();
     });
   });
@@ -351,13 +407,38 @@
   }, { passive: false });
   canvas.addEventListener('touchend', () => { dragging = false; });
 
+  const keys = {};
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (k === 'h') { toggleDrawer(); return; }
+    keys[k] = true;
+    if (k === '1' || k === '2' || k === '3') document.querySelectorAll('[data-mode]')[parseInt(k,10)-1].click();
+    startKeyLoop();
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+  let keyLoopId = 0;
+  function startKeyLoop() {
+    if (keyLoopId) return;
+    function step() {
+      const spd = cam.dist * 0.015, fx = Math.sin(cam.yaw), fy = Math.cos(cam.yaw), rx = Math.cos(cam.yaw), ry = -Math.sin(cam.yaw);
+      let mv = false;
+      if (keys['w']||keys['arrowup'])    { cam.target[0]+=fx*spd; cam.target[1]+=fy*spd; mv=true; }
+      if (keys['s']||keys['arrowdown'])  { cam.target[0]-=fx*spd; cam.target[1]-=fy*spd; mv=true; }
+      if (keys['d']||keys['arrowright']) { cam.target[0]+=rx*spd; cam.target[1]+=ry*spd; mv=true; }
+      if (keys['a']||keys['arrowleft'])  { cam.target[0]-=rx*spd; cam.target[1]-=ry*spd; mv=true; }
+      if (keys['e']) { cam.target[2]+=spd*0.6; mv=true; }
+      if (keys['q']) { cam.target[2]-=spd*0.6; mv=true; }
+      if (mv) { render(); keyLoopId = requestAnimationFrame(step); } else { keyLoopId = 0; }
+    }
+    keyLoopId = requestAnimationFrame(step);
+  }
+
   let raf = false;
   function requestRender() {
     if (!raf) { raf = true; requestAnimationFrame(() => { raf = false; render(); }); }
   }
   window.addEventListener('resize', requestRender);
 
-  const coordBox = document.getElementById('coordBox');
   function render() {
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
@@ -391,10 +472,12 @@
     }
     gl.bindVertexArray(null);
 
-    const E = (DATA.originEPSG3826[0] + cam.target[0]).toFixed(1);
-    const N = (DATA.originEPSG3826[1] + cam.target[1]).toFixed(1);
+    const E = Math.round(DATA.originEPSG3826[0] + cam.target[0]);
+    const N = Math.round(DATA.originEPSG3826[1] + cam.target[1]);
     const Z = (DATA.originEPSG3826[2] + cam.target[2]).toFixed(1);
-    coordBox.textContent = `中心座標 EPSG:3826  E=${E} m, N=${N} m, H=${Z} m ｜ 視距=${cam.dist.toFixed(0)} m`;
+    bottomPill.textContent = coordCompact
+      ? `📍 ${E}, ${N}`
+      : `📍 EPSG:3826  E=${E} N=${N} H=${Z}m ｜ 視距 ${cam.dist.toFixed(0)}m`;
   }
   requestRender();
 })();

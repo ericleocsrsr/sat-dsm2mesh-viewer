@@ -1,0 +1,32 @@
+{
+  "version": "lod2_v1",
+  "originEPSG3826": [
+    273621.0,
+    2762960.0,
+    0.0
+  ],
+  "totalTriangles": 114988,
+  "chunks": [
+    {
+      "id": "lod2_demo",
+      "triCount": 114988,
+      "vmin": [
+        -1045.5147,
+        -1422.2432,
+        140.3737
+      ],
+      "span": [
+        383.3601,
+        421.4537,
+        96.6043
+      ],
+      "geomUrl": "tiles/lod2_demo.bin?v=lod2_v1",
+      "quadUrls": [
+        "tiles/lod2_demo_q0.jpg?v=lod2_v1",
+        "tiles/lod2_demo_q1.jpg?v=lod2_v1",
+        "tiles/lod2_demo_q2.jpg?v=lod2_v1",
+        "tiles/lod2_demo_q3.jpg?v=lod2_v1"
+      ]
+    }
+  ]
+}

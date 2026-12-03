@@ -1,31 +1,31 @@
 {
-  "version": "lod2_v2",
+  "version": "lod2_v3",
   "originEPSG3826": [
     273621.0,
     2762960.0,
     0.0
   ],
-  "totalTriangles": 115923,
+  "totalTriangles": 116992,
   "chunks": [
     {
       "id": "lod2_demo",
-      "triCount": 115923,
+      "triCount": 116992,
       "vmin": [
-        -1045.0436,
+        -1045.5539,
         -1422.2936,
         140.4222
       ],
       "span": [
-        382.3888,
-        421.3769,
-        96.5557
+        383.3993,
+        421.504,
+        96.3928
       ],
-      "geomUrl": "tiles/lod2_demo.bin?v=lod2_v2",
+      "geomUrl": "tiles/lod2_demo.bin?v=lod2_v3",
       "quadUrls": [
-        "tiles/lod2_demo_q0.jpg?v=lod2_v2",
-        "tiles/lod2_demo_q1.jpg?v=lod2_v2",
-        "tiles/lod2_demo_q2.jpg?v=lod2_v2",
-        "tiles/lod2_demo_q3.jpg?v=lod2_v2"
+        "tiles/lod2_demo_q0.jpg?v=lod2_v3",
+        "tiles/lod2_demo_q1.jpg?v=lod2_v3",
+        "tiles/lod2_demo_q2.jpg?v=lod2_v3",
+        "tiles/lod2_demo_q3.jpg?v=lod2_v3"
       ]
     }
   ]

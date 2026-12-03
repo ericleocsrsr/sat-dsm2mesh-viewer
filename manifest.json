@@ -1,5 +1,5 @@
 {
-  "version": "v9",
+  "version": "v9b",
   "originEPSG3826": [
     273621.0,
     2762960.0,
@@ -20,12 +20,12 @@
         1000.096,
         105.7055
       ],
-      "geomUrl": "tiles/tile_r000_c000.bin?v=v9",
+      "geomUrl": "tiles/tile_r000_c000.bin?v=v9b",
       "quadUrls": [
-        "tiles/tile_r000_c000_q0.jpg?v=v9",
-        "tiles/tile_r000_c000_q1.jpg?v=v9",
-        "tiles/tile_r000_c000_q2.jpg?v=v9",
-        "tiles/tile_r000_c000_q3.jpg?v=v9"
+        "tiles/tile_r000_c000_q0.jpg?v=v9b",
+        "tiles/tile_r000_c000_q1.jpg?v=v9b",
+        "tiles/tile_r000_c000_q2.jpg?v=v9b",
+        "tiles/tile_r000_c000_q3.jpg?v=v9b"
       ]
     },
     {
@@ -41,12 +41,12 @@
         1000.0145,
         70.5747
       ],
-      "geomUrl": "tiles/tile_r000_c001.bin?v=v9",
+      "geomUrl": "tiles/tile_r000_c001.bin?v=v9b",
       "quadUrls": [
-        "tiles/tile_r000_c001_q0.jpg?v=v9",
-        "tiles/tile_r000_c001_q1.jpg?v=v9",
-        "tiles/tile_r000_c001_q2.jpg?v=v9",
-        "tiles/tile_r000_c001_q3.jpg?v=v9"
+        "tiles/tile_r000_c001_q0.jpg?v=v9b",
+        "tiles/tile_r000_c001_q1.jpg?v=v9b",
+        "tiles/tile_r000_c001_q2.jpg?v=v9b",
+        "tiles/tile_r000_c001_q3.jpg?v=v9b"
       ]
     },
     {
@@ -62,12 +62,12 @@
         98.0897,
         88.8886
       ],
-      "geomUrl": "tiles/tile_r001_c000.bin?v=v9",
+      "geomUrl": "tiles/tile_r001_c000.bin?v=v9b",
       "quadUrls": [
-        "tiles/tile_r001_c000_q0.jpg?v=v9",
-        "tiles/tile_r001_c000_q1.jpg?v=v9",
-        "tiles/tile_r001_c000_q2.jpg?v=v9",
-        "tiles/tile_r001_c000_q3.jpg?v=v9"
+        "tiles/tile_r001_c000_q0.jpg?v=v9b",
+        "tiles/tile_r001_c000_q1.jpg?v=v9b",
+        "tiles/tile_r001_c000_q2.jpg?v=v9b",
+        "tiles/tile_r001_c000_q3.jpg?v=v9b"
       ]
     },
     {
@@ -83,12 +83,12 @@
         98.0095,
         51.6601
       ],
-      "geomUrl": "tiles/tile_r001_c001.bin?v=v9",
+      "geomUrl": "tiles/tile_r001_c001.bin?v=v9b",
       "quadUrls": [
-        "tiles/tile_r001_c001_q0.jpg?v=v9",
-        "tiles/tile_r001_c001_q1.jpg?v=v9",
-        "tiles/tile_r001_c001_q2.jpg?v=v9",
-        "tiles/tile_r001_c001_q3.jpg?v=v9"
+        "tiles/tile_r001_c001_q0.jpg?v=v9b",
+        "tiles/tile_r001_c001_q1.jpg?v=v9b",
+        "tiles/tile_r001_c001_q2.jpg?v=v9b",
+        "tiles/tile_r001_c001_q3.jpg?v=v9b"
       ]
     }
   ]

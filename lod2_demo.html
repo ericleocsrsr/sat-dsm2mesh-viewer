@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<title>SAT_DSM2Mesh LOD2 實驗版 v4 — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
+<title>SAT_DSM2Mesh LOD2 實驗版 v5 — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #12161f; color: #eef2f7; font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif; }
@@ -284,7 +284,7 @@
 
   const loadBar = document.getElementById('loadBar');
   const loadMsg = document.getElementById('loadMsg');
-  const DATA = await (await fetch('manifest_lod2.json?v=lod2_v4')).json();
+  const DATA = await (await fetch('manifest_lod2.json?v=lod2_v5')).json();
 
   const gpuChunks = [];
   let doneSteps = 0;
@@ -348,7 +348,7 @@
     });
   });
 
-  const cam = { target: [-853.9, -1211.6, 175], yaw: 0.72, pitch: -0.45, dist: 420, mode: 0, exposure: 1.0, sharpness: 0.25 };
+  const cam = { target: [-853.9, -1211.5, 175], yaw: 0.72, pitch: -0.45, dist: 420, mode: 0, exposure: 1.0, sharpness: 0.25 };
   const presets = {
     sw:     { target: [-890, -1138, 155], yaw: 0.72,  pitch: -0.62, dist: 1480 },
     south:  { target: [-985, -1245, 182], yaw: 0.00,  pitch: -0.46, dist: 230 },

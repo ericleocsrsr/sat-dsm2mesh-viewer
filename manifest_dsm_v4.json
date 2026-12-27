@@ -1,0 +1,95 @@
+{
+  "version": "dsm_v4_r1",
+  "originEPSG3826": [
+    273621.0,
+    2762960.0,
+    0.0
+  ],
+  "totalTriangles": 1816976,
+  "chunks": [
+    {
+      "id": "dsmv4_tile_r000_c000",
+      "triCount": 1517476,
+      "vmin": [
+        -1438.0345,
+        -1589.4448,
+        131.5005
+      ],
+      "span": [
+        1000.039,
+        1000.096,
+        105.9548
+      ],
+      "geomUrl": "tiles/dsmv4_tile_r000_c000.bin?v=dsm_v4_r1",
+      "quadUrls": [
+        "tiles/dsmv4_tile_r000_c000_q0.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r000_c000_q1.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r000_c000_q2.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r000_c000_q3.jpg?v=dsm_v4_r1"
+      ]
+    },
+    {
+      "id": "dsmv4_tile_r000_c001",
+      "triCount": 138986,
+      "vmin": [
+        -438.0478,
+        -1589.355,
+        133.7676
+      ],
+      "span": [
+        96.051,
+        1000.0145,
+        70.727
+      ],
+      "geomUrl": "tiles/dsmv4_tile_r000_c001.bin?v=dsm_v4_r1",
+      "quadUrls": [
+        "tiles/dsmv4_tile_r000_c001_q0.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r000_c001_q1.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r000_c001_q2.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r000_c001_q3.jpg?v=dsm_v4_r1"
+      ]
+    },
+    {
+      "id": "dsmv4_tile_r001_c000",
+      "triCount": 149350,
+      "vmin": [
+        -1437.9823,
+        -1687.4447,
+        140.3548
+      ],
+      "span": [
+        999.9918,
+        98.0897,
+        88.9278
+      ],
+      "geomUrl": "tiles/dsmv4_tile_r001_c000.bin?v=dsm_v4_r1",
+      "quadUrls": [
+        "tiles/dsmv4_tile_r001_c000_q0.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r001_c000_q1.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r001_c000_q2.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r001_c000_q3.jpg?v=dsm_v4_r1"
+      ]
+    },
+    {
+      "id": "dsmv4_tile_r001_c001",
+      "triCount": 11164,
+      "vmin": [
+        -437.9955,
+        -1687.3559,
+        144.7851
+      ],
+      "span": [
+        96.0037,
+        98.0095,
+        59.5357
+      ],
+      "geomUrl": "tiles/dsmv4_tile_r001_c001.bin?v=dsm_v4_r1",
+      "quadUrls": [
+        "tiles/dsmv4_tile_r001_c001_q0.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r001_c001_q1.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r001_c001_q2.jpg?v=dsm_v4_r1",
+        "tiles/dsmv4_tile_r001_c001_q3.jpg?v=dsm_v4_r1"
+      ]
+    }
+  ]
+}

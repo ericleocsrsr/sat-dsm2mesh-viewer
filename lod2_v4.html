@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<title>SAT_DSM2Mesh 全區 AOI LOD2 v4 連棟分戶+斜頂 r13 — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
+<title>SAT_DSM2Mesh 全區 AOI LOD2 v4 連棟分戶+斜頂 r14 — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #12161f; color: #eef2f7; font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif; }
@@ -93,7 +93,7 @@
   <div id="loadMsg" style="font-size:11px;color:#cbd5e1;font-family:monospace;">連線至 GitHub CDN</div>
 </div>
 
-<button id="hudToggle" title="展開或收合控制選單 (快捷鍵 H)">☰ 選單 · r13</button>
+<button id="hudToggle" title="展開或收合控制選單 (快捷鍵 H)">☰ 選單 · r14</button>
 
 <div id="hudDrawer" class="hidden">
   <div>
@@ -170,7 +170,7 @@
   function toggleDrawer(force) {
     const hide = (typeof force === 'boolean') ? !force : !hudDrawer.classList.contains('hidden');
     hudDrawer.classList.toggle('hidden', hide);
-    hudToggle.textContent = hide ? '☰ 選單 · r13' : '✕ 收合';
+    hudToggle.textContent = hide ? '☰ 選單 · r14' : '✕ 收合';
   }
   hudToggle.addEventListener('click', () => toggleDrawer());
   closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
@@ -284,9 +284,11 @@
 
   const postFsSrc = `#version 300 es
   precision highp float;
+  precision highp int;
+  precision highp sampler2D;
   in vec2 vUV;
-  uniform sampler2D uColorTex;
-  uniform sampler2D uDepthTex;
+  uniform highp sampler2D uColorTex;
+  uniform highp sampler2D uDepthTex;
   uniform vec2 uTexelSize;
   uniform float uNear;
   uniform float uFar;
@@ -305,16 +307,15 @@
   }
 
   void main() {
+    ivec2 ts = textureSize(uDepthTex, 0);
+    ivec2 px = clamp(ivec2(gl_FragCoord.xy), ivec2(0), ts - ivec2(1));
     vec3 colC = texture(uColorTex, vUV).rgb;
-    float dC = texture(uDepthTex, vUV).r;
+    float dC = texelFetch(uDepthTex, px, 0).r;
     if (dC >= 0.99999) {
       fragColor = vec4(colC, 1.0);
       return;
     }
     float centerZ = linDepth(dC);
-
-    ivec2 ts = textureSize(uDepthTex, 0);
-    ivec2 px = ivec2(gl_FragCoord.xy);
 
     // Symmetric-pair dual-radius depth SSAO: (centerZ - 0.5*(zPlus + zMinus)) is identically 0
     // on all flat tilted roofs/walls/roads (zero flat-plane darkening or grain!) and >0 strictly in concave creases!
@@ -364,10 +365,10 @@
     float lumaMax = max(lumC, max(max(lumL, lumR), max(lumU, lumD)));
     float lumaRange = lumaMax - lumaMin;
 
-    float zL = linDepth(texture(uDepthTex, vUV - vec2(uTexelSize.x, 0.0)).r);
-    float zR = linDepth(texture(uDepthTex, vUV + vec2(uTexelSize.x, 0.0)).r);
-    float zU = linDepth(texture(uDepthTex, vUV - vec2(0.0, uTexelSize.y)).r);
-    float zD = linDepth(texture(uDepthTex, vUV + vec2(0.0, uTexelSize.y)).r);
+    float zL = linDepth(texelFetch(uDepthTex, clamp(px + ivec2(-1, 0), ivec2(0), ts - ivec2(1)), 0).r);
+    float zR = linDepth(texelFetch(uDepthTex, clamp(px + ivec2(1, 0), ivec2(0), ts - ivec2(1)), 0).r);
+    float zU = linDepth(texelFetch(uDepthTex, clamp(px + ivec2(0, -1), ivec2(0), ts - ivec2(1)), 0).r);
+    float zD = linDepth(texelFetch(uDepthTex, clamp(px + ivec2(0, 1), ivec2(0), ts - ivec2(1)), 0).r);
     float dJump = (abs(zL + zR - 2.0 * centerZ) + abs(zU + zD - 2.0 * centerZ)) / max(centerZ, 1.0);
 
     vec3 aaColor = colC;
@@ -431,19 +432,29 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
 
-    postDepthTex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, postDepthTex);
-    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, w, h);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    function allocDepthTex(fmt) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, fmt, w, h);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      return tex;
+    }
 
+    postDepthTex = allocDepthTex(gl.DEPTH_COMPONENT32F);
     postFbo = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, postFbo);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, postColorTex, 0);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, postDepthTex, 0);
-    const status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+    let status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+    if (status !== gl.FRAMEBUFFER_COMPLETE) {
+      gl.deleteTexture(postDepthTex);
+      postDepthTex = allocDepthTex(gl.DEPTH_COMPONENT24);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, postDepthTex, 0);
+      status = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+    }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     if (status !== gl.FRAMEBUFFER_COMPLETE) {
       postFboOk = false;
@@ -458,7 +469,7 @@
 
   const loadBar = document.getElementById('loadBar');
   const loadMsg = document.getElementById('loadMsg');
-  const DATA = await (await fetch('manifest_lod2_v4.json?v=lod2_dsm_v6_gable13')).json();
+  const DATA = await (await fetch('manifest_lod2_v4.json?v=lod2_dsm_v6_gable14')).json();
 
   const gpuChunks = [];
   let doneSteps = 0;
@@ -684,8 +695,8 @@
     const eye = [cam.target[0] - Math.sin(cam.yaw)*cp*cam.dist, cam.target[1] - Math.cos(cam.yaw)*cp*cam.dist, cam.target[2] - sp*cam.dist];
     const baseFov = 38.0 * Math.PI / 180.0;
     const effFovY = (w < h) ? Math.min(1.22, 2.0 * Math.atan(Math.tan(baseFov * 0.5) * (h / w) * 0.78)) : baseFov;
-    const zNear = Math.max(1.5, cam.dist * 0.02);
-    const zFar = cam.dist * 6.0 + 2500.0;
+    const zNear = Math.max(2.0, cam.dist * 0.04);
+    const zFar = cam.dist * 4.0 + 1800.0;
     const mvp = mulMat4(perspective(effFovY, w/h, zNear, zFar), lookAt(eye, cam.target, [0,0,1]));
 
     gl.useProgram(prog);

@@ -1,15 +1,15 @@
 {
-  "version": "lod2_dsm_v6_gable12",
+  "version": "lod2_dsm_v6_gable13",
   "originEPSG3826": [
     273621.0,
     2762960.0,
     0.0
   ],
-  "totalTriangles": 902285,
+  "totalTriangles": 902246,
   "chunks": [
     {
       "id": "lod2v4_tile_r000_c000",
-      "triCount": 746298,
+      "triCount": 746259,
       "vmin": [
         -1449.7086,
         -1595.1197,
@@ -20,12 +20,12 @@
         1005.7707,
         105.1904
       ],
-      "geomUrl": "tiles/lod2v4_tile_r000_c000.bin?v=lod2_dsm_v6_gable12",
+      "geomUrl": "tiles/lod2v4_tile_r000_c000.bin?v=lod2_dsm_v6_gable13",
       "quadUrls": [
-        "tiles/lod2v4_tile_r000_c000_q0.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r000_c000_q1.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r000_c000_q2.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r000_c000_q3.jpg?v=lod2_dsm_v6_gable12"
+        "tiles/lod2v4_tile_r000_c000_q0.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r000_c000_q1.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r000_c000_q2.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r000_c000_q3.jpg?v=lod2_dsm_v6_gable13"
       ]
     },
     {
@@ -41,12 +41,12 @@
         1001.5822,
         70.3535
       ],
-      "geomUrl": "tiles/lod2v4_tile_r000_c001.bin?v=lod2_dsm_v6_gable12",
+      "geomUrl": "tiles/lod2v4_tile_r000_c001.bin?v=lod2_dsm_v6_gable13",
       "quadUrls": [
-        "tiles/lod2v4_tile_r000_c001_q0.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r000_c001_q1.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r000_c001_q2.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r000_c001_q3.jpg?v=lod2_dsm_v6_gable12"
+        "tiles/lod2v4_tile_r000_c001_q0.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r000_c001_q1.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r000_c001_q2.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r000_c001_q3.jpg?v=lod2_dsm_v6_gable13"
       ]
     },
     {
@@ -62,12 +62,12 @@
         131.715,
         88.4719
       ],
-      "geomUrl": "tiles/lod2v4_tile_r001_c000.bin?v=lod2_dsm_v6_gable12",
+      "geomUrl": "tiles/lod2v4_tile_r001_c000.bin?v=lod2_dsm_v6_gable13",
       "quadUrls": [
-        "tiles/lod2v4_tile_r001_c000_q0.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r001_c000_q1.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r001_c000_q2.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r001_c000_q3.jpg?v=lod2_dsm_v6_gable12"
+        "tiles/lod2v4_tile_r001_c000_q0.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r001_c000_q1.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r001_c000_q2.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r001_c000_q3.jpg?v=lod2_dsm_v6_gable13"
       ]
     },
     {
@@ -83,12 +83,12 @@
         108.4285,
         24.2064
       ],
-      "geomUrl": "tiles/lod2v4_tile_r001_c001.bin?v=lod2_dsm_v6_gable12",
+      "geomUrl": "tiles/lod2v4_tile_r001_c001.bin?v=lod2_dsm_v6_gable13",
       "quadUrls": [
-        "tiles/lod2v4_tile_r001_c001_q0.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r001_c001_q1.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r001_c001_q2.jpg?v=lod2_dsm_v6_gable12",
-        "tiles/lod2v4_tile_r001_c001_q3.jpg?v=lod2_dsm_v6_gable12"
+        "tiles/lod2v4_tile_r001_c001_q0.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r001_c001_q1.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r001_c001_q2.jpg?v=lod2_dsm_v6_gable13",
+        "tiles/lod2v4_tile_r001_c001_q3.jpg?v=lod2_dsm_v6_gable13"
       ]
     }
   ]

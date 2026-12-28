@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<title>SAT_DSM2Mesh 全區 AOI LOD2 v4 連棟分戶+斜頂 r11 — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
+<title>SAT_DSM2Mesh 全區 AOI LOD2 v4 連棟分戶+斜頂 r12 — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #12161f; color: #eef2f7; font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif; }
@@ -93,7 +93,7 @@
   <div id="loadMsg" style="font-size:11px;color:#cbd5e1;font-family:monospace;">連線至 GitHub CDN</div>
 </div>
 
-<button id="hudToggle" title="展開或收合控制選單 (快捷鍵 H)">☰ 選單 · r11</button>
+<button id="hudToggle" title="展開或收合控制選單 (快捷鍵 H)">☰ 選單 · r12</button>
 
 <div id="hudDrawer" class="hidden">
   <div>
@@ -170,7 +170,7 @@
   function toggleDrawer(force) {
     const hide = (typeof force === 'boolean') ? !force : !hudDrawer.classList.contains('hidden');
     hudDrawer.classList.toggle('hidden', hide);
-    hudToggle.textContent = hide ? '☰ 選單 · r11' : '✕ 收合';
+    hudToggle.textContent = hide ? '☰ 選單 · r12' : '✕ 收合';
   }
   hudToggle.addEventListener('click', () => toggleDrawer());
   closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
@@ -236,54 +236,33 @@
   }
 
   void main() {
-    vec2 dx = dFdx(vUV * 2.0);
-    vec2 dy = dFdy(vUV * 2.0);
-    vec3 c = sample8K(vUV, dx, dy);
-
-    vec3 dpDx = dFdx(vWorldPos);
-    vec3 dpDy = dFdy(vWorldPos);
-    vec3 geomN = normalize(cross(dpDx, dpDy));
-    if (dot(geomN, uEye - vWorldPos) < 0.0) geomN = -geomN;
-    vec3 microN = geomN;
-
-    if ((uSharpness > 0.01 || uNatural > 0.01) && uMode != 2) {
-      float stepUV = 1.0 / 8192.0;
-      vec3 n1 = sample8K(vUV + vec2(stepUV, 0.0), dx, dy);
-      vec3 n2 = sample8K(vUV - vec2(stepUV, 0.0), dx, dy);
-      vec3 n3 = sample8K(vUV + vec2(0.0, stepUV), dx, dy);
-      vec3 n4 = sample8K(vUV - vec2(0.0, stepUV), dx, dy);
-      if (uSharpness > 0.01) {
-        vec3 blur = 0.25 * (n1 + n2 + n3 + n4);
-        c = clamp(c + (c - blur) * (uSharpness * 1.4), 0.0, 1.0);
-      }
-      if (uNatural > 0.01) {
-        float dLu = dot(n1 - n2, vec3(0.299, 0.587, 0.114));
-        float dLv = dot(n3 - n4, vec3(0.299, 0.587, 0.114));
-        vec3 tX = dpDx / max(length(dpDx), 1e-5);
-        vec3 tY = dpDy / max(length(dpDy), 1e-5);
-        microN = normalize(geomN - (tX * dLu + tY * dLv) * (0.30 * uNatural));
-      }
-    }
-    vec3 texCol = c * uExposure;
-
-    if (uMode != 2 && uNatural > 0.01) {
-      vec3 sunDir = normalize(vec3(0.52, -0.64, 0.56));
-      float hemi = 0.93 + 0.09 * (0.5 + 0.5 * microN.z)
-                 + 0.075 * max(dot(microN, sunDir), 0.0)
-                 - 0.035 * max(-dot(microN, sunDir), 0.0);
-      vec3 viewDir = normalize(uEye - vWorldPos);
-      float rimSpec = pow(max(dot(reflect(-viewDir, microN), sunDir), 0.0), 16.0)
-                    * 0.065 * smoothstep(0.30, 0.85, geomN.z);
-      texCol = clamp(texCol * mix(1.0, hemi, uNatural) + rimSpec * uNatural, 0.0, 1.0);
-    }
-
     if (uMode == 2) {
+      vec3 dpDx = dFdx(vWorldPos);
+      vec3 dpDy = dFdy(vWorldPos);
+      vec3 geomN = normalize(cross(dpDx, dpDy));
+      if (dot(geomN, uEye - vWorldPos) < 0.0) geomN = -geomN;
       vec3 l1 = normalize(vec3(-0.55, -0.45, 0.70));
       vec3 l2 = normalize(vec3(0.45, 0.60, 0.66));
       float diff = 0.42 + 0.42 * max(dot(geomN, l1), 0.0) + 0.22 * max(dot(geomN, l2), 0.0);
       fragColor = vec4(vec3(0.84, 0.86, 0.89) * diff, 1.0);
       return;
     }
+
+    vec2 dx = dFdx(vUV * 2.0);
+    vec2 dy = dFdy(vUV * 2.0);
+    vec3 c = sample8K(vUV, dx, dy);
+
+    if (uSharpness > 0.01) {
+      float stepUV = 1.0 / 8192.0;
+      vec3 n1 = sample8K(vUV + vec2(stepUV, 0.0), dx, dy);
+      vec3 n2 = sample8K(vUV - vec2(stepUV, 0.0), dx, dy);
+      vec3 n3 = sample8K(vUV + vec2(0.0, stepUV), dx, dy);
+      vec3 n4 = sample8K(vUV - vec2(0.0, stepUV), dx, dy);
+      vec3 blur = 0.25 * (n1 + n2 + n3 + n4);
+      c = clamp(c + (c - blur) * (uSharpness * 1.4), 0.0, 1.0);
+    }
+    vec3 texCol = c * uExposure;
+
     if (uMode == 1) {
       vec3 d = fwidth(vBary);
       vec3 a3 = smoothstep(vec3(0.0), d * 1.35, vBary);
@@ -320,6 +299,11 @@
   }
   float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
 
+  float ign(vec2 p) {
+    vec2 pm = mod(p, 256.0);
+    return fract(52.9829189 * fract(dot(pm, vec2(0.06711056, 0.00583715))));
+  }
+
   void main() {
     vec3 colC = texture(uColorTex, vUV).rgb;
     float dC = texture(uDepthTex, vUV).r;
@@ -329,33 +313,42 @@
     }
     float centerZ = linDepth(dC);
 
+    ivec2 ts = textureSize(uDepthTex, 0);
+    ivec2 px = ivec2(gl_FragCoord.xy);
+
     // Symmetric-pair dual-radius depth SSAO: (centerZ - 0.5*(zPlus + zMinus)) is identically 0
     // on all flat tilted roofs/walls/roads (zero flat-plane darkening or grain!) and >0 strictly in concave creases!
-    float ang0 = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) * 3.14159265;
+    float ang0 = ign(gl_FragCoord.xy) * 3.14159265;
     float occFine = 0.0;
     float occWide = 0.0;
     for (int i = 0; i < 4; i++) {
       float a1 = ang0 + float(i) * 0.7853982;
-      vec2 off1 = vec2(cos(a1), sin(a1)) * 3.5 * uTexelSize;
-      float z1p = linDepth(texture(uDepthTex, clamp(vUV + off1, vec2(0.001), vec2(0.999))).r);
-      float z1m = linDepth(texture(uDepthTex, clamp(vUV - off1, vec2(0.001), vec2(0.999))).r);
-      float rW1 = max(0.45, centerZ * 3.5 * uTexelSize.y * 1.8);
-      // Clamp distant background disocclusions back to centerZ so convex outer corners never halo
-      z1p = (abs(centerZ - z1p) > rW1 * 1.8) ? centerZ : z1p;
-      z1m = (abs(centerZ - z1m) > rW1 * 1.8) ? centerZ : z1m;
-      float pairDz1 = centerZ - 0.5 * (z1p + z1m);
-      float bias1 = max(0.03, centerZ * 0.0008);
-      occFine += smoothstep(bias1, bias1 + rW1 * 0.42, pairDz1);
+      ivec2 off1 = ivec2(round(vec2(cos(a1), sin(a1)) * 4.0));
+      if (off1 != ivec2(0)) {
+        ivec2 p1p = clamp(px + off1, ivec2(0), ts - ivec2(1));
+        ivec2 p1m = clamp(px - off1, ivec2(0), ts - ivec2(1));
+        float z1p = linDepth(texelFetch(uDepthTex, p1p, 0).r);
+        float z1m = linDepth(texelFetch(uDepthTex, p1m, 0).r);
+        float rW1 = max(0.45, centerZ * 4.0 * uTexelSize.y * 1.8);
+        // Clamp distant background disocclusions back to centerZ so convex outer corners never halo
+        z1p = (abs(centerZ - z1p) > rW1 * 1.8) ? centerZ : z1p;
+        z1m = (abs(centerZ - z1m) > rW1 * 1.8) ? centerZ : z1m;
+        float pairDz1 = centerZ - 0.5 * (z1p + z1m);
+        float bias1 = max(0.08, centerZ * 0.0016);
+        occFine += smoothstep(bias1, bias1 + rW1 * 0.42, pairDz1);
+      }
 
       float a2 = ang0 + 0.3926991 + float(i) * 0.7853982;
-      vec2 off2 = vec2(cos(a2), sin(a2)) * 13.0 * uTexelSize;
-      float z2p = linDepth(texture(uDepthTex, clamp(vUV + off2, vec2(0.001), vec2(0.999))).r);
-      float z2m = linDepth(texture(uDepthTex, clamp(vUV - off2, vec2(0.001), vec2(0.999))).r);
+      ivec2 off2 = ivec2(round(vec2(cos(a2), sin(a2)) * 13.0));
+      ivec2 p2p = clamp(px + off2, ivec2(0), ts - ivec2(1));
+      ivec2 p2m = clamp(px - off2, ivec2(0), ts - ivec2(1));
+      float z2p = linDepth(texelFetch(uDepthTex, p2p, 0).r);
+      float z2m = linDepth(texelFetch(uDepthTex, p2m, 0).r);
       float rW2 = max(1.8, centerZ * 13.0 * uTexelSize.y * 1.8);
       z2p = (abs(centerZ - z2p) > rW2 * 1.8) ? centerZ : z2p;
       z2m = (abs(centerZ - z2m) > rW2 * 1.8) ? centerZ : z2m;
       float pairDz2 = centerZ - 0.5 * (z2p + z2m);
-      float bias2 = max(0.08, centerZ * 0.0015);
+      float bias2 = max(0.18, centerZ * 0.0028);
       occWide += smoothstep(bias2, bias2 + rW2 * 0.48, pairDz2);
     }
     float occ = (0.52 * occFine + 0.48 * occWide) * 0.25;
@@ -465,7 +458,7 @@
 
   const loadBar = document.getElementById('loadBar');
   const loadMsg = document.getElementById('loadMsg');
-  const DATA = await (await fetch('manifest_lod2_v4.json?v=lod2_dsm_v6_gable11')).json();
+  const DATA = await (await fetch('manifest_lod2_v4.json?v=lod2_dsm_v6_gable12')).json();
 
   const gpuChunks = [];
   let doneSteps = 0;

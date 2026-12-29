@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<title>SAT_DSM2Mesh 全區 AOI LOD2 v4 連棟分戶+斜頂 r14 — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
+<title>SAT_DSM2Mesh 全區 AOI LOD2 v4 連棟分戶+斜頂 r15 — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #12161f; color: #eef2f7; font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif; }
@@ -93,7 +93,7 @@
   <div id="loadMsg" style="font-size:11px;color:#cbd5e1;font-family:monospace;">連線至 GitHub CDN</div>
 </div>
 
-<button id="hudToggle" title="展開或收合控制選單 (快捷鍵 H)">☰ 選單 · r14</button>
+<button id="hudToggle" title="展開或收合控制選單 (快捷鍵 H)">☰ 選單 · r15</button>
 
 <div id="hudDrawer" class="hidden">
   <div>
@@ -116,10 +116,10 @@
       <input id="sharpSlider" type="range" min="0" max="100" value="25" />
       <span id="sharpVal" class="slider-val">25%</span>
     </div>
-    <div class="slider-row">
+    <div class="slider-row" style="display:none;">
       <span class="sec-title">光影</span>
-      <input id="natSlider" type="range" min="0" max="100" value="68" />
-      <span id="natVal" class="slider-val">68%</span>
+      <input id="natSlider" type="range" min="0" max="100" value="0" />
+      <span id="natVal" class="slider-val">0%</span>
     </div>
   </div>
 
@@ -170,7 +170,7 @@
   function toggleDrawer(force) {
     const hide = (typeof force === 'boolean') ? !force : !hudDrawer.classList.contains('hidden');
     hudDrawer.classList.toggle('hidden', hide);
-    hudToggle.textContent = hide ? '☰ 選單 · r14' : '✕ 收合';
+    hudToggle.textContent = hide ? '☰ 選單 · r15' : '✕ 收合';
   }
   hudToggle.addEventListener('click', () => toggleDrawer());
   closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
@@ -469,7 +469,7 @@
 
   const loadBar = document.getElementById('loadBar');
   const loadMsg = document.getElementById('loadMsg');
-  const DATA = await (await fetch('manifest_lod2_v4.json?v=lod2_dsm_v6_gable14')).json();
+  const DATA = await (await fetch('manifest_lod2_v4.json?v=lod2_dsm_v6_gable15')).json();
 
   const gpuChunks = [];
   let doneSteps = 0;
@@ -533,7 +533,7 @@
     });
   });
 
-  const cam = { target: [-890, -1138, 155], yaw: 0.72, pitch: -0.62, dist: 1480, mode: 0, exposure: 1.0, sharpness: 0.25, natural: 0.68 };
+  const cam = { target: [-890, -1138, 155], yaw: 0.72, pitch: -0.62, dist: 1480, mode: 0, exposure: 1.0, sharpness: 0.25, natural: 0.0 };
   const presets = {
     sw:     { target: [-890, -1138, 155], yaw: 0.72,  pitch: -0.62, dist: 1480 },
     south:  { target: [-985, -1245, 182], yaw: 0.00,  pitch: -0.46, dist: 230 },

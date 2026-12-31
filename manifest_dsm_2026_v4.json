@@ -1,0 +1,95 @@
+{
+  "version": "dsm_2026_v4_r1",
+  "originEPSG3826": [
+    273621.0,
+    2762960.0,
+    0.0
+  ],
+  "totalTriangles": 1775832,
+  "chunks": [
+    {
+      "id": "dsm2026v4_tile_r000_c000",
+      "triCount": 1451514,
+      "vmin": [
+        -1435.8955,
+        -1586.6026,
+        135.9683
+      ],
+      "span": [
+        1000.0,
+        1000.0,
+        132.1358
+      ],
+      "geomUrl": "tiles/dsm2026v4_tile_r000_c000.bin?v=dsm_2026_v4_r1",
+      "quadUrls": [
+        "tiles/dsm2026v4_tile_r000_c000_q0.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r000_c000_q1.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r000_c000_q2.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r000_c000_q3.jpg?v=dsm_2026_v4_r1"
+      ]
+    },
+    {
+      "id": "dsm2026v4_tile_r000_c001",
+      "triCount": 154960,
+      "vmin": [
+        -435.8955,
+        -1586.6026,
+        141.1662
+      ],
+      "span": [
+        96.0,
+        1000.0,
+        66.3599
+      ],
+      "geomUrl": "tiles/dsm2026v4_tile_r000_c001.bin?v=dsm_2026_v4_r1",
+      "quadUrls": [
+        "tiles/dsm2026v4_tile_r000_c001_q0.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r000_c001_q1.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r000_c001_q2.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r000_c001_q3.jpg?v=dsm_2026_v4_r1"
+      ]
+    },
+    {
+      "id": "dsm2026v4_tile_r001_c000",
+      "triCount": 155648,
+      "vmin": [
+        -1435.8955,
+        -1684.6026,
+        142.9634
+      ],
+      "span": [
+        1000.0,
+        98.0,
+        89.418
+      ],
+      "geomUrl": "tiles/dsm2026v4_tile_r001_c000.bin?v=dsm_2026_v4_r1",
+      "quadUrls": [
+        "tiles/dsm2026v4_tile_r001_c000_q0.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r001_c000_q1.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r001_c000_q2.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r001_c000_q3.jpg?v=dsm_2026_v4_r1"
+      ]
+    },
+    {
+      "id": "dsm2026v4_tile_r001_c001",
+      "triCount": 13710,
+      "vmin": [
+        -435.8955,
+        -1684.6026,
+        146.9856
+      ],
+      "span": [
+        96.0,
+        98.0,
+        60.8295
+      ],
+      "geomUrl": "tiles/dsm2026v4_tile_r001_c001.bin?v=dsm_2026_v4_r1",
+      "quadUrls": [
+        "tiles/dsm2026v4_tile_r001_c001_q0.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r001_c001_q1.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r001_c001_q2.jpg?v=dsm_2026_v4_r1",
+        "tiles/dsm2026v4_tile_r001_c001_q3.jpg?v=dsm_2026_v4_r1"
+      ]
+    }
+  ]
+}

@@ -1,36 +1,36 @@
 {
-  "version": "dsm_2026_v4_r4",
+  "version": "dsm_2026_v4_r5",
   "originEPSG3826": [
     273621.0,
     2762960.0,
     0.0
   ],
-  "totalTriangles": 911571,
+  "totalTriangles": 923558,
   "chunks": [
     {
       "id": "dsm2026v4_tile_r000_c000",
-      "triCount": 761183,
+      "triCount": 771739,
       "vmin": [
         -1441.0108,
-        -1602.3777,
+        -1601.5821,
         135.9762
       ],
       "span": [
         1024.2622,
-        1015.7751,
+        1014.9795,
         131.8093
       ],
-      "geomUrl": "tiles/dsm2026v4_tile_r000_c000.bin?v=dsm_2026_v4_r4",
+      "geomUrl": "tiles/dsm2026v4_tile_r000_c000.bin?v=dsm_2026_v4_r5",
       "quadUrls": [
-        "tiles/dsm2026v4_tile_r000_c000_q0.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r000_c000_q1.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r000_c000_q2.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r000_c000_q3.jpg?v=dsm_2026_v4_r4"
+        "tiles/dsm2026v4_tile_r000_c000_q0.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r000_c000_q1.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r000_c000_q2.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r000_c000_q3.jpg?v=dsm_2026_v4_r5"
       ]
     },
     {
       "id": "dsm2026v4_tile_r000_c001",
-      "triCount": 70400,
+      "triCount": 70293,
       "vmin": [
         -448.4691,
         -1591.7261,
@@ -39,19 +39,19 @@
       "span": [
         146.6031,
         1005.1235,
-        67.788
+        67.6499
       ],
-      "geomUrl": "tiles/dsm2026v4_tile_r000_c001.bin?v=dsm_2026_v4_r4",
+      "geomUrl": "tiles/dsm2026v4_tile_r000_c001.bin?v=dsm_2026_v4_r5",
       "quadUrls": [
-        "tiles/dsm2026v4_tile_r000_c001_q0.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r000_c001_q1.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r000_c001_q2.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r000_c001_q3.jpg?v=dsm_2026_v4_r4"
+        "tiles/dsm2026v4_tile_r000_c001_q0.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r000_c001_q1.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r000_c001_q2.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r000_c001_q3.jpg?v=dsm_2026_v4_r5"
       ]
     },
     {
       "id": "dsm2026v4_tile_r001_c000",
-      "triCount": 73091,
+      "triCount": 73102,
       "vmin": [
         -1442.5151,
         -1697.6664,
@@ -60,35 +60,35 @@
       "span": [
         1006.6196,
         121.5522,
-        89.2695
+        89.28
       ],
-      "geomUrl": "tiles/dsm2026v4_tile_r001_c000.bin?v=dsm_2026_v4_r4",
+      "geomUrl": "tiles/dsm2026v4_tile_r001_c000.bin?v=dsm_2026_v4_r5",
       "quadUrls": [
-        "tiles/dsm2026v4_tile_r001_c000_q0.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r001_c000_q1.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r001_c000_q2.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r001_c000_q3.jpg?v=dsm_2026_v4_r4"
+        "tiles/dsm2026v4_tile_r001_c000_q0.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r001_c000_q1.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r001_c000_q2.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r001_c000_q3.jpg?v=dsm_2026_v4_r5"
       ]
     },
     {
       "id": "dsm2026v4_tile_r001_c001",
-      "triCount": 6897,
+      "triCount": 8424,
       "vmin": [
-        -451.4422,
-        -1685.4301,
+        -452.5011,
+        -1685.8748,
         146.1483
       ],
       "span": [
-        118.4812,
-        116.2235,
-        28.5061
+        119.5401,
+        116.7316,
+        24.5173
       ],
-      "geomUrl": "tiles/dsm2026v4_tile_r001_c001.bin?v=dsm_2026_v4_r4",
+      "geomUrl": "tiles/dsm2026v4_tile_r001_c001.bin?v=dsm_2026_v4_r5",
       "quadUrls": [
-        "tiles/dsm2026v4_tile_r001_c001_q0.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r001_c001_q1.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r001_c001_q2.jpg?v=dsm_2026_v4_r4",
-        "tiles/dsm2026v4_tile_r001_c001_q3.jpg?v=dsm_2026_v4_r4"
+        "tiles/dsm2026v4_tile_r001_c001_q0.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r001_c001_q1.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r001_c001_q2.jpg?v=dsm_2026_v4_r5",
+        "tiles/dsm2026v4_tile_r001_c001_q3.jpg?v=dsm_2026_v4_r5"
       ]
     }
   ]

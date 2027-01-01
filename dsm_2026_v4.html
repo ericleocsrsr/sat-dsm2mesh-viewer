@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
-<title>SAT_DSM2Mesh 20260622 full_v4 LOD2.5 r7 (30cm fss 屋緣正規化 + 清晰立面貼圖 + 7 景貼圖) — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
+<title>SAT_DSM2Mesh 20260622 full_v4 LOD2.5 r8 (30cm fss 屋緣正規化 + 假尖刺清除 + 清晰立面貼圖 + 7 景貼圖) — Pléiades Neo 30cm 原生 8K 3D 檢視器</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   html, body { width: 100%; height: 100%; overflow: hidden; background: #12161f; color: #eef2f7; font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif; }
@@ -93,7 +93,7 @@
   <div id="loadMsg" style="font-size:11px;color:#cbd5e1;font-family:monospace;">連線至 GitHub CDN</div>
 </div>
 
-<button id="hudToggle" title="展開或收合控制選單 (快捷鍵 H)">☰ 選單 · 2026v4 r7</button>
+<button id="hudToggle" title="展開或收合控制選單 (快捷鍵 H)">☰ 選單 · 2026v4 r8</button>
 
 <div id="hudDrawer" class="hidden">
   <div>
@@ -170,7 +170,7 @@
   function toggleDrawer(force) {
     const hide = (typeof force === 'boolean') ? !force : !hudDrawer.classList.contains('hidden');
     hudDrawer.classList.toggle('hidden', hide);
-    hudToggle.textContent = hide ? '☰ 選單 · 2026v4 r7' : '✕ 收合';
+    hudToggle.textContent = hide ? '☰ 選單 · 2026v4 r8' : '✕ 收合';
   }
   hudToggle.addEventListener('click', () => toggleDrawer());
   closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
@@ -469,7 +469,7 @@
 
   const loadBar = document.getElementById('loadBar');
   const loadMsg = document.getElementById('loadMsg');
-  const DATA = await (await fetch('manifest_dsm_2026_v4.json?v=dsm_2026_v4_r7')).json();
+  const DATA = await (await fetch('manifest_dsm_2026_v4.json?v=dsm_2026_v4_r8')).json();
 
   const gpuChunks = [];
   let doneSteps = 0;
